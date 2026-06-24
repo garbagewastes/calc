@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "H:\\calculator\\calculator.csproj",
+      "projectUniqueName": "H:\\calc\\calculator.csproj",
       "projectName": "calculator",
-      "projectPath": "H:\\calculator\\calculator.csproj",
+      "projectPath": "H:\\calc\\calculator.csproj",
       "packagesPath": "C:\\Users\\mccoqa1\\.nuget\\packages\\",
-      "outputPath": "H:\\calculator\\obj\\",
+      "outputPath": "H:\\calc\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

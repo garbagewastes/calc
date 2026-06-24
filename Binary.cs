@@ -61,8 +61,10 @@ public class Binary
         if (key == D1 || key == OemPlus || key == Add)
         {
             WriteBinary(binary1);
+            WriteLine($"({num1})");
             WriteLine("+");
             WriteBinary(binary2);
+            WriteLine($"({num2})");
             answer = num1 + num2;
         }
         else if (key == D2 || key == OemMinus || key == Subtract)
@@ -70,8 +72,10 @@ public class Binary
             if (num1 >= num2)
             {
                 WriteBinary(binary1);
+                WriteLine($"({num1})");
                 WriteLine("-");
                 WriteBinary(binary2);
+                WriteLine($"({num2})");
             }
             answer = num1 - num2;
         }
@@ -116,15 +120,19 @@ public class Binary
         if (key == D1 || key == OemPlus || key == Add)
         {
             WriteBinary(binary1);
+            WriteLine($"({num1})");
             WriteLine("+");
             WriteBinary(binary2);
+            WriteLine($"({num2})");
             answer = num1 + num2;
         }
         else if (key == D2 || key == OemMinus || key == Subtract)
         {
             WriteBinary(binary1);
+            WriteLine($"({num1})");
             WriteLine("-");
             WriteBinary(binary2);
+            WriteLine($"({num2})");
             answer = num1 - num2;
         }
         else { menuMode = true; }
@@ -161,7 +169,7 @@ public class Binary
         }
         catch
         {
-            Write("please input a valid integer");
+            Write("error invalid integer");
         }
 
         WriteBinary(Convert.ToString(num, 2));
@@ -176,7 +184,7 @@ public class Binary
         Clear();
         int num = 0;
 
-        Write("enter a binary value (no spaces): ");
+        WriteLine("enter a binary value (no spaces): ");
         string binary = ReadLine();
         try
         {
@@ -184,7 +192,7 @@ public class Binary
         }
         catch
         {
-            WriteLine("error invalid binary value");
+            WriteLine("error invalid binary number");
         }
 
         WriteLine(Convert.ToInt32(binary, 2));
@@ -207,7 +215,7 @@ public class Binary
         }
         catch
         {
-            WriteLine("please input a valid hexadecimal value");
+            WriteLine("error invalid hexadecimal number");
         }
 
         WriteLine(Convert.ToInt32(hex, 16));
