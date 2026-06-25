@@ -67,7 +67,7 @@ public class Menu
                         Binary.BCDconversion();
                     }
                     else if (key == D4)
-                    {
+                    { 
                         Clear();
                         WriteLine("this is task 3");
                         ReadLine();
