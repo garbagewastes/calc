@@ -68,8 +68,10 @@ public class Menu
                     }
                     else if (key == D4)
                     {
-                        menuMode = false;
-                        Binary.BCDaddition();
+                        Clear();
+                        WriteLine("this is task 3");
+                        ReadLine();
+                        mainMenu = true;
                     }
                     else
                     {

@@ -5,7 +5,7 @@ using static calculator.Program;
 
 public class Binary
 {
-    public static void WriteBinary(string binary)
+    public static void WriteBinary(string binary, bool line)
     {
         while (binary.Length % 4 !=0)
         {
@@ -15,16 +15,22 @@ public class Binary
         {
             binary = binary.Insert(i, " ");
         }
-        WriteLine(binary);
+        if (line) { WriteLine(binary); }
+        else { Write(binary); }
     }
 
-    public static void WriteHex(string hex)
+    public static void WriteHex(string hex, bool line)
     {
+        while(hex.Length % 2 !=0)
+        {
+            hex = "0" + hex;
+        }
         for (int i = 2; i < hex.Length; i += 3)
         {
             hex = hex.Insert(i, " ");
         }
-        WriteLine(hex.ToUpper());
+        if (line) { WriteLine(hex); }
+        else { Write(hex); }
     }
 
     public static void BinaryAdditionSubtraction()
@@ -60,10 +66,10 @@ public class Binary
         key = ReadKey(true).Key;
         if (key == D1 || key == OemPlus || key == Add)
         {
-            WriteBinary(binary1);
+            WriteBinary(binary1, true);
             WriteLine($"({num1})");
             WriteLine("+");
-            WriteBinary(binary2);
+            WriteBinary(binary2, true);
             WriteLine($"({num2})");
             answer = num1 + num2;
         }
@@ -71,10 +77,10 @@ public class Binary
         {
             if (num1 >= num2)
             {
-                WriteBinary(binary1);
+                WriteBinary(binary1, true);
                 WriteLine($"({num1})");
                 WriteLine("-");
-                WriteBinary(binary2);
+                WriteBinary(binary2, true);
                 WriteLine($"({num2})");
             }
             answer = num1 - num2;
@@ -84,7 +90,7 @@ public class Binary
         if (answer >= 0)
         {
             WriteLine("=");
-            WriteBinary(Convert.ToString(answer, 2));
+            WriteBinary(Convert.ToString(answer, 2), true);
             Write($"({answer})");
         }
         else
@@ -119,26 +125,26 @@ public class Binary
         key = ReadKey(true).Key;
         if (key == D1 || key == OemPlus || key == Add)
         {
-            WriteBinary(binary1);
+            WriteBinary(binary1, true);
             WriteLine($"({num1})");
             WriteLine("+");
-            WriteBinary(binary2);
+            WriteBinary(binary2, true);
             WriteLine($"({num2})");
             answer = num1 + num2;
         }
         else if (key == D2 || key == OemMinus || key == Subtract)
         {
-            WriteBinary(binary1);
+            WriteBinary(binary1, true);
             WriteLine($"({num1})");
             WriteLine("-");
-            WriteBinary(binary2);
+            WriteBinary(binary2, true);
             WriteLine($"({num2})");
             answer = num1 - num2;
         }
         else { menuMode = true; }
 
             WriteLine("=");
-        WriteBinary(Convert.ToString(answer, 2));
+        WriteBinary(Convert.ToString(answer, 2), true);
         Write($"({answer})");
         ReadLine();
 
@@ -166,14 +172,13 @@ public class Binary
         try
         {
             num = Convert.ToInt32(ReadLine());
+            WriteBinary(Convert.ToString(num, 2), true);
+            WriteHex(Convert.ToString(num, 16), true);
         }
         catch
         {
             Write("error invalid integer");
         }
-
-        WriteBinary(Convert.ToString(num, 2));
-        WriteHex(Convert.ToString(num, 16));
         ReadLine();
 
         menuMode = true;
@@ -189,14 +194,13 @@ public class Binary
         try
         {
             num = Convert.ToInt32(binary, 2);
+            WriteLine(Convert.ToInt32(binary, 2));
+            WriteHex(Convert.ToString(num, 16), true);
         }
         catch
         {
             WriteLine("error invalid binary number");
         }
-
-        WriteLine(Convert.ToInt32(binary, 2));
-        WriteHex(Convert.ToString(num, 16));
         ReadLine();
 
         menuMode = true;
@@ -212,14 +216,13 @@ public class Binary
         try
         {
             num = Convert.ToInt32(hex, 16);
+            WriteLine(Convert.ToInt32(hex, 16));
+            WriteBinary(Convert.ToString(num, 2), true);
         }
         catch
         {
             WriteLine("error invalid hexadecimal number");
         }
-
-        WriteLine(Convert.ToInt32(hex, 16));
-        WriteBinary(Convert.ToString(num, 2));
         ReadLine();
 
         menuMode = true;
@@ -227,11 +230,30 @@ public class Binary
 
     public static void BCDconversion()
     {
+        Clear();
+        string numString = "";
+        int temp;
 
+        Write("enter an integer value: ");
+        numString = ReadLine();
+        try
+        {
+            string[] binary = new string[numString.Length];
+            for (int i = 0; i < numString.Length; i++)
+            {
+                temp = Convert.ToInt32(Convert.ToString(numString[i]));
+                binary[i] = Convert.ToString(temp, 2);
+                WriteBinary(binary[i], false);
+                Write(" ");
+            }
+        }
+        catch
+        {
+            WriteLine("error invalid integer");
+        }
+        ReadLine();
+
+        menuMode = true;
     }
 
-    public static void BCDaddition()
-    {
-
-    }
 }
